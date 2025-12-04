@@ -1,0 +1,433 @@
+{
+  "datasets": [
+    {
+      "name": "29846cc7",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `workspace`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "SELECT \n",
+        "  playerName,\n",
+        "  team,\n",
+        "  season,\n",
+        "  ROUND(SUM(points) * 1.0 / SUM(games), 2) AS pointsPerGame\n",
+        "FROM nba_analysis.default.play_off_analysis\n",
+        "GROUP BY playerName, team, season\n",
+        "ORDER BY pointsPerGame DESC\n",
+        "LIMIT 10;\n"
+      ]
+    },
+    {
+      "name": "da77c5c0",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `workspace`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "SELECT \n",
+        "  playerName,\n",
+        "  team,\n",
+        "  season,\n",
+        "  ROUND(SUM(points) * 1.0 / SUM(games), 2) AS pointsPerGame\n",
+        "FROM nba_analysis.default.regular_season_analysis\n",
+        "GROUP BY playerName, team, season\n",
+        "ORDER BY pointsPerGame DESC\n",
+        "LIMIT 10;\n"
+      ]
+    },
+    {
+      "name": "4e654a50",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `nba_analysis`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "SELECT \n",
+        "  team,\n",
+        "  season,\n",
+        "  ROUND(SUM(points) * 1.0 / SUM(games), 2) AS team_avg_points,\n",
+        "  ROUND(SUM(assists) * 1.0 / SUM(games), 2) AS team_avg_assists,\n",
+        "  ROUND(SUM(totalRb) * 1.0 / SUM(games), 2) AS team_avg_rebounds,\n",
+        "  COUNT(DISTINCT playerId) AS num_players\n",
+        "FROM regular_season_analysis\n",
+        "WHERE season = 2006\n",
+        "GROUP BY team, season\n",
+        "ORDER BY team_avg_points DESC\n",
+        "LIMIT 5;\n"
+      ]
+    },
+    {
+      "name": "ee7db04f",
+      "displayName": "Untitled dataset",
+      "queryLines": [
+        "USE CATALOG `workspace`;\n",
+        "USE SCHEMA `default`;\n",
+        "\n",
+        "SELECT \n",
+        "  team,\n",
+        "  season,\n",
+        "  ROUND(SUM(points) * 1.0 / SUM(games), 2) AS team_avg_points,\n",
+        "  ROUND(SUM(assists) * 1.0 / SUM(games), 2) AS team_avg_assists,\n",
+        "  ROUND(SUM(totalRb) * 1.0 / SUM(games), 2) AS team_avg_rebounds,\n",
+        "  COUNT(DISTINCT playerId) AS num_players\n",
+        "FROM nba_analysis.default.play_off_analysis\n",
+        "WHERE season = 2006\n",
+        "GROUP BY team, season\n",
+        "ORDER BY team_avg_points DESC\n",
+        "LIMIT 5;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "3f0c8d9e",
+      "displayName": "Play Offs v Regular Season",
+      "layout": [
+        {
+          "widget": {
+            "name": "ac4fa479",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "29846cc7",
+                  "fields": [
+                    {
+                      "name": "playerName",
+                      "expression": "`playerName`"
+                    },
+                    {
+                      "name": "sum(pointsPerGame)",
+                      "expression": "SUM(`pointsPerGame`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(pointsPerGame)",
+                  "axis": {
+                    "title": "Points Per Game"
+                  },
+                  "displayName": "Points Per Game",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "playerName",
+                  "axis": {
+                    "title": "Name"
+                  },
+                  "displayName": "Name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "playerName",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "title": "P - Top Players by Points",
+                "showTitle": true
+              },
+              "mark": {
+                "layout": "group"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "7abd1c85",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "da77c5c0",
+                  "fields": [
+                    {
+                      "name": "playerName",
+                      "expression": "`playerName`"
+                    },
+                    {
+                      "name": "sum(pointsPerGame)",
+                      "expression": "SUM(`pointsPerGame`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(pointsPerGame)",
+                  "axis": {},
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "playerName",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "playerName",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "title": "R - Top 10 Players By Points",
+                "showTitle": true
+              },
+              "mark": {
+                "layout": "group"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 0,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "6accd18a",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "4e654a50",
+                  "fields": [
+                    {
+                      "name": "team",
+                      "expression": "`team`"
+                    },
+                    {
+                      "name": "sum(team_avg_points)",
+                      "expression": "SUM(`team_avg_points`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "team",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(team_avg_points)",
+                  "axis": {
+                    "title": "Average Points"
+                  },
+                  "displayName": "Average Points",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "team",
+                  "legend": {
+                    "hide": true
+                  },
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "title": "Top 5 Teams By Points",
+                "showTitle": true
+              },
+              "mark": {
+                "layout": "group"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 3,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "029d298f",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ee7db04f",
+                  "fields": [
+                    {
+                      "name": "team",
+                      "expression": "`team`"
+                    },
+                    {
+                      "name": "sum(team_avg_points)",
+                      "expression": "SUM(`team_avg_points`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "team",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(team_avg_points)",
+                  "axis": {
+                    "title": "Average Points"
+                  },
+                  "displayName": "Average Points",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "team",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "frame": {
+                "title": "P - Top Teams by Points",
+                "showTitle": true
+              },
+              "mark": {
+                "layout": "group"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 6,
+            "width": 3,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS"
+    },
+    {
+      "name": "aa85e8ff",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "cd8ec7cf",
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {
+                "fields": []
+              },
+              "frame": {
+                "showTitle": true
+              },
+              "disallowAll": false
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "a102bf56",
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-single-select",
+              "encodings": {},
+              "frame": {
+                "showTitle": true
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
